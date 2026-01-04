@@ -1,0 +1,37 @@
+# AnimeGAN Video Style Transfer
+# Python依赖包列表
+
+# 深度学习框架
+torch>=2.0.0
+torchvision>=0.15.0
+
+# 视频和图像处理
+opencv-python>=4.8.0
+opencv-contrib-python>=4.8.0
+pillow>=10.0.0
+
+# 数值计算
+numpy>=1.24.0,<2.0.0
+
+# 配置文件
+pyyaml>=6.0
+
+# 进度条
+tqdm>=4.65.0
+
+# 文件下载工具
+gdown>=4.7.1
+requests>=2.31.0
+
+# 科学计算（可选，用于高级图像处理）
+scipy>=1.11.0
+
+# 日志
+loguru>=0.7.0
+
+# 图像质量评估（可选）
+scikit-image>=0.21.0
+
+# 视频编解码增强（可选）
+imageio>=2.31.0
+imageio-ffmpeg>=0.4.9

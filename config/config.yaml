@@ -1,0 +1,51 @@
+# AnimeGAN视频风格转换配置文件
+
+# 模型配置
+model:
+  animegan:
+    # 风格选择: Hayao (宫崎骏), Shinkai (新海诚), Paprika (今敏)
+    style: "Hayao"
+    model_path: "models/animegan/generator_Hayao.pth"
+    
+  raft:
+    model_path: "models/raft/raft-things.pth"
+    small: false  # 是否使用小模型
+
+# 视频处理配置
+video:
+  input_dir: "input"
+  output_dir: "output"
+  temp_dir: "temp"
+  
+  # 视频参数
+  target_fps: 24  # 目标帧率，降低可提升速度
+  target_resolution: [720, 1280]  # [height, width]，null表示保持原分辨率
+  
+  # 编码参数
+  codec: "mp4v"  # 视频编码器: mp4v, avc1, h264
+  quality: 95  # 输出质量 (0-100)
+
+# 一致性增强配置
+consistency:
+  enable_optical_flow: true  # 是否启用光流一致性
+  flow_weight: 0.3  # 光流权重 (0-1)，越大一致性越强但可能损失细节
+  temporal_window: 3  # 时间窗口大小，用于平滑
+  enable_smoothing: true  # 是否启用后处理平滑
+  smoothing_kernel: 5  # 平滑核大小
+
+# 性能配置
+performance:
+  device: "cuda"  # 设备: cuda 或 cpu
+  batch_size: 4  # 批处理大小，根据显存调整
+  num_workers: 4  # 数据加载线程数
+  pin_memory: true  # 是否使用固定内存
+  
+  # 内存优化
+  clear_cache: true  # 是否定期清理缓存
+  cache_interval: 100  # 每处理多少帧清理一次
+
+# 日志配置
+logging:
+  level: "INFO"  # 日志级别: DEBUG, INFO, WARNING, ERROR
+  save_log: true  # 是否保存日志文件
+  log_dir: "logs"  # 日志目录
